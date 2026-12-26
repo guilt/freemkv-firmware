@@ -1,0 +1,94 @@
+# Self-contained manifest (no workspace inheritance) so it packages for crates.io as-is.
+[package]
+name = "mediatek-optical"
+version = "3.0.3"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+authors = ["Matthew Jackson <1085847+MattJackson@users.noreply.github.com>"]
+description = "MediaTek MT1959/MT1939 optical drive (BD/DVD) protocol: command encoding, identity and flash sequences over any SCSI transport, chip detection, hardware families, AES-CMAC integrity, family-gated updates and OEM image reconstruction. no_std by default."
+repository = "https://github.com/MattJackson/mediatek-optical"
+homepage = "https://github.com/MattJackson/mediatek-optical"
+documentation = "https://docs.rs/mediatek-optical"
+readme = "README.md"
+# Allowlist. Test *sources* ship, but never the firmware excerpts under
+# `/tests/fixtures/**` (OEM bytes used only by `#[cfg(test)]` code, never by
+# the library or examples). This keeps proprietary firmware out of the
+# published crate; `cargo package --list` matches none of `/tests/fixtures/`.
+include = [
+    "/src/**",
+    "/tests/*.rs",
+    "/tests/*.md",
+    "/tests/support/**",
+    "/docs/**",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/RELEASE.md",
+    "/LICENSE-MIT",
+    "/CODE_OF_CONDUCT.md",
+    "/.github/scripts/check-features.py",
+    "/examples/flash.rs",
+]
+keywords = ["mediatek", "optical", "scsi", "firmware", "bluray"]
+categories = ["hardware-support", "no-std::no-alloc"]
+
+[lib]
+name = "mediatek_optical"
+
+[features]
+# Links the standard library. Implied by `image`.
+std = []
+# Command sequences over a caller-supplied transport. no_std, no alloc.
+drive = []
+# Firmware image analysis: chip detection and the AES-CMAC integrity table.
+image = ["std", "dep:aes", "dep:cmac", "dep:sha2", "dep:thumb-asm"]
+# Read-only OEM instruction-layout analysis; transport-only users do not link a decoder.
+analysis = ["image", "dep:yaxpeax-arm", "dep:yaxpeax-arch"]
+# The AES-128-ECB `enc` transport envelope.
+enc = ["dep:aes"]
+# Firmware file loading (`envelope`) and receiver-bound update preparation;
+# with `drive`, execution and recovery. The same as `image` + `enc`.
+envelope = ["image", "enc"]
+# OEM image reconstruction from a drive read. Implies `image`.
+oem = ["image", "dep:sha2"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+aes = { version = "0.8", optional = true }
+cmac = { version = "0.7", optional = true }
+sha2 = { version = "0.10", optional = true }
+thumb-asm = { version = "0.15.0", optional = true }
+
+yaxpeax-arm = { version = "0.5", default-features = false, optional = true }
+yaxpeax-arch = { version = "0.3", default-features = false, optional = true }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[test]]
+name = "family_corpus"
+required-features = ["image"]
+
+[[test]]
+name = "hoard_chip"
+required-features = ["image"]
+
+[[test]]
+name = "envelope_corpus"
+required-features = ["envelope"]
+
+[[example]]
+name = "flash"
+required-features = ["drive", "envelope"]
+
+# The analysis feature scans large firmware images in exhaustive tests.
+# Optimize this crate's test code while retaining test-profile assertions/checks.
+[profile.test.package.mediatek-optical]
+opt-level = 2
+
+[[example]]
+name = "oracle"
+required-features = ["drive", "envelope", "oem", "analysis"]

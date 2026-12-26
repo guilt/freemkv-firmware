@@ -1,0 +1,2385 @@
+{
+  "controls": [
+    {
+      "absent": [
+        "SAT 8680"
+      ],
+      "checked": 4,
+      "failed": 0,
+      "name": "8301 / 8600 / 8680 / 8800",
+      "result": "Incomplete",
+      "same": true,
+      "unknown": 8
+    },
+    {
+      "absent": [
+        "SAT 8601",
+        "SAT 8801",
+        "SAT 8F00",
+        "SAT 8F01"
+      ],
+      "checked": 0,
+      "failed": 0,
+      "name": "8601 / 8801 / 8F00 / 8F01",
+      "result": "Incomplete",
+      "same": true,
+      "unknown": 0
+    },
+    {
+      "absent": [
+        "SAT 9000",
+        "SAT 9001"
+      ],
+      "checked": 0,
+      "failed": 0,
+      "name": "9000 / 9001",
+      "result": "Incomplete",
+      "same": true,
+      "unknown": 0
+    },
+    {
+      "absent": [],
+      "checked": 2,
+      "failed": 0,
+      "name": "UD02D / UD03 / UD04 matching family",
+      "result": "Incomplete",
+      "same": true,
+      "unknown": 3
+    },
+    {
+      "absent": [],
+      "checked": 1,
+      "failed": 0,
+      "name": "UD04 ≠ 211M",
+      "result": "Pass",
+      "same": false,
+      "unknown": 0
+    },
+    {
+      "absent": [],
+      "checked": 0,
+      "failed": 0,
+      "name": "212U ≠ 213U",
+      "result": "Incomplete",
+      "same": false,
+      "unknown": 1
+    },
+    {
+      "absent": [
+        "SAT 1034",
+        "SAT 8000"
+      ],
+      "checked": 0,
+      "failed": 0,
+      "name": "1034 (206M) ≠ 8000",
+      "result": "Incomplete",
+      "same": false,
+      "unknown": 0
+    },
+    {
+      "absent": [
+        "SAT 1003",
+        "SAT 1005",
+        "SAT 1007",
+        "SAT 1010",
+        "SAT 1011",
+        "SAT 1013",
+        "SAT 1014",
+        "SAT 1030",
+        "SAT 1031",
+        "SAT 1034",
+        "SAT 1040",
+        "SAT 1041",
+        "SAT 1046",
+        "SAT 8000",
+        "SAT 8130",
+        "SAT 8211",
+        "SAT 8221",
+        "SAT 8231",
+        "SAT 8232",
+        "SAT 8291",
+        "SAT 8410",
+        "SAT 8420",
+        "SAT 8510",
+        "SAT 8511",
+        "SAT 8520",
+        "SAT 8591",
+        "SAT 8601",
+        "SAT 8680",
+        "SAT 8721",
+        "SAT 8722",
+        "SAT 8801",
+        "SAT 8A10",
+        "SAT 8B30",
+        "SAT 8D30",
+        "SAT 8D31",
+        "SAT 8E20",
+        "SAT 8E21",
+        "SAT 8F00",
+        "SAT 8F01"
+      ],
+      "checked": 6,
+      "failed": 0,
+      "name": "SAT1xxx ≠ SAT8xxx",
+      "result": "Incomplete",
+      "same": false,
+      "unknown": 0
+    }
+  ],
+  "filters": [
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. Values must match; matching capacity case addresses also requires the receiver's capacity-selection relation. Equal geometry does not authorize bank migration, and differing storage contracts refuse unless the operator bypasses the family check; the persistent-bank startup contract is enforced under every policy.",
+      "description": "Compares the observed storage contract: H8 bank markers or addresses and spacing, ATA flash or serial ranges, or SCSI serial records. It does not establish physical flash capacity, erase boundaries or safe migration. Correction requires complete copy, erase, commit and recovery proof.",
+      "id": "persistent-storage-geometry",
+      "name": "Storage geometry",
+      "policies": [
+        {
+          "platforms": [],
+          "text": "Matching geometry does not imply a matching parameter layout; the persistent parameter layout is a separate required filter."
+        },
+        {
+          "platforms": [],
+          "text": "A storage reader that is not recognized, or that needs resident code which is not supplied, stays Unresolved; no default geometry is assumed."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. The discriminator relation must be proved, or the directed pair refuses with code pioneer.startup.capacity_relation_unproved.",
+      "description": "Compares the capacity discriminator that selects persistent-bank addresses on a capacity-dependent contract. Matching the two address cases does not prove the two firmwares' discriminator programs choose the same bank. Not corrected: there is no bank migration.",
+      "id": "capacity-discriminator",
+      "name": "Capacity discriminator",
+      "policies": [
+        {
+          "platforms": [],
+          "text": "A capacity-dependent contract relates only with an unchanged complete pair, an address expression independent of the discriminator, or the same discriminator over identical address cases: its query and its decision match exactly, and only link layout and side calls that cannot touch the query's hardware may differ. The proof is derived from the two images with h8-asm (no live query), so the offline and online compares are equal and the proof can only under-admit. Fixed, collapsed, or non-capacity contracts need no discriminator proof here and defer to the bank/geometry owner; a recognized capacity guard whose address calculation is unresolved stays Unresolved."
+        }
+      ],
+      "role": "Operational"
+    },
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. Values must match.",
+      "description": "Compares role-bound native closed/open input predicates (address, encoding, bit and active level), or a supported architecture-specific initialization program. Predicates do not prove a sensor count or cover every output, configuration or feedback role. Shared sub-roles can overlap Loading observations without establishing equivalent wiring or mechanical states. Correction would need those residual roles and all affected movement/error paths bound.",
+      "id": "startup-inputs-initialization",
+      "name": "Startup inputs",
+      "policies": [
+        {
+          "platforms": [
+            "SAT 8xxx/9xxx"
+          ],
+          "text": "The value is chosen by the native reader that resolves, not by the SAT digit: equal tray input predicates compare equal across SAT8 and SAT9. The constant E46B initialization store is evidence only; SAT8 and SAT9 never fall back to it, so unresolved predicates stay Unresolved."
+        },
+        {
+          "platforms": [
+            "SAT 1xxx"
+          ],
+          "text": "SAT1 has no recognized tray input reader and keeps its native E46B register value (bits 4 and 0) or its older initialization program."
+        },
+        {
+          "platforms": [
+            "ATA"
+          ],
+          "text": "V850 slim drives: the value is the loading program's fixed direct I/O, plus the fixed outputs of directly called helpers followed exactly one level when the direct set lacks an output. Deeper, indirect or byte-wide helper paths are not bound (they are named as evidence), and equality means the same bound I/O set."
+        },
+        {
+          "platforms": [],
+          "text": "An architecture tag, an external initializer address or an unexamined program is not a known value. Such images stay Unresolved and receive no family ID."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. Values must match; no host-setup correction is implemented.",
+      "description": "Compares observed host setup: masked H8 FE94 bit 7, a bound older initializer, or architecture-specific host/reset coordinates. The bit is an observation, not an established voltage or protocol mode. Correction requires the physical meaning and Normal/Kernel reset and resume behavior to be established.",
+      "id": "host-interface-setup",
+      "name": "Host setup",
+      "policies": [
+        {
+          "platforms": [],
+          "text": "A detector miss is never an absent host or an invented FE94 zero; it stays Unresolved."
+        },
+        {
+          "platforms": [
+            "SAT 8xxx/9xxx"
+          ],
+          "text": "FE94 bit 7 is not corrected because it follows the board's host connection (written 0xC0 by every USB-bridged external drive, 0x40 by every native-SATA drive) and the same native host bring-up also changes the ATAPI transport register FEC0 (0xC6 vs 0xC7), whose bit 0 the Kernel link-event handler drives at runtime, so a one-bit FE94 edit would not make the incoming host setup match the installed board."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. Values must match.",
+      "description": "Compares a native interrupt-controller operation, physical loading-input predicate or installed callback route; the variant is part of the value. A selected controller observation does not describe every installed vector or callback; supporting observations do not widen that value. Direct writes and masked updates have different state effects. Correction would also need the installed vector/callback, polling, acknowledgement and mechanical contracts bound.",
+      "id": "loading-input-interrupt-setup",
+      "name": "Loading / IRQ",
+      "policies": [
+        {
+          "platforms": [],
+          "text": "Additional recognizer misses are not proof of absence and are never hashed as negative facts."
+        },
+        {
+          "platforms": [],
+          "text": "FFC5 write 0x20 versus clear bit 5 is not correctable because the clear belongs to a peripheral driver that the 0x20 firmware entirely lacks: it unmasks interrupt-controller source 0x200040 and ASIC line FFFDFF29 bit 7 for a serial-attached device's fault-report interrupt, initialized over F904/F950-F953. Matching FFC5 would mean adding or removing that driver, and held bytes do not show whether the other board carries or can do without that device. Neither FFC5 operation is a loading input; both families poll their tray switch elsewhere."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. The SAT1 loading-input pin set must match; a different set is different loading hardware and refuses. Like every hardware value, it is part of the family ID, so a deliberate \"bypass family\" ignores the mismatch. An image with no loading-port read reports the empty set.",
+      "description": "Fingerprints the SAT 1xxx loading/tray input pins the firmware reads inline: every bit-test or bit-load on the FF4140xx-FF4142xx loading port, as the sorted set of (port address, operation, bit). It establishes which physical loading-input pins the firmware reads, not the open/closed predicate roles, timing, debounce or output drive. A different pin set is different loading hardware.",
+      "id": "sat1-loading-input",
+      "name": "SAT1 loading input",
+      "policies": [
+        {
+          "platforms": [
+            "SAT 1xxx"
+          ],
+          "text": "SAT1 reads its tray/loading switches inline, not through the SAT8/SAT9 wrapped selector predicates, so the recognized input-pin set is the identity value. Equal set is required; no recognized read is the empty set."
+        },
+        {
+          "platforms": [],
+          "text": "Only SAT 1xxx contributes this field. On every other platform the loading inputs are owned by the initialization and loading filters, so this owner reports a positive exclusion."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Fixed",
+      "correction": "Never corrected. Any known layout difference refuses. Where the installed record region overlaps non-erased bytes of the target Normal, the refusal reports that collision.",
+      "description": "Compares the parameter read contract: address basis and base, record count and size, header size, word encoding and record selection. It does not prove the writer, erase, rollover, initialization or recovery lifecycle. Layout and geometry can be coupled; changing an address alone is not a relocation recipe. Correction would require the complete persistent-data lifecycle and coupled storage contract to remain valid without writing separate persistent data.",
+      "id": "persistent-parameter-layout",
+      "name": "Parameter layout",
+      "policies": [
+        {
+          "platforms": [],
+          "text": "A layout read through a Kernel-resident reader needs the exact paired Kernel; without it the layout stays Unresolved and the image has no family ID."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Correctable",
+      "correction": "Corrects supported incoming Normal channel operands while preserving execution, waveform tables, DSP program, calibration and motion behavior. Architecture and output interface must match. Other filters remain independently enforced.",
+      "description": "Compares the native output assignment together with architecture and output interface. Supported corrections change only the incoming firmware channel mapping while retaining its DSP program, waveform tables, calibration and motion behavior. This is not a change of drive voltage, motor type or byte-versus-word output interface.",
+      "id": "phase",
+      "name": "Phase",
+      "policies": [
+        {
+          "platforms": [],
+          "text": "Unresolved or conflicting phase refuses. A phase correction authorizes only the phase change: every other registered value must still match, and the corrected image is re-verified."
+        },
+        {
+          "platforms": [
+            "SAT 1xxx"
+          ],
+          "text": "SAT1 phase correction binds complete native output programs and changes only supported channel operands, preserving output helper execution and unrelated bytes. Forms requiring a call/inline rewrite remain observable but refuse assignment changes because call timing and temporary stack preservation are unproved. Equal assignments need no correction; unrecognized or conflicting programs refuse."
+        },
+        {
+          "platforms": [
+            "SAT 8xxx/9xxx"
+          ],
+          "text": "Split-word (F910-F913) correction exchanges the corresponding output and control destinations in complete native programs. Equal phase assignments require no correction, even when other mechanism properties differ. No donor tables, DSP program, calibration policy or persistent values are copied."
+        },
+        {
+          "platforms": [
+            "ATA"
+          ],
+          "text": "M32C corrections need a tail-key Normal, or a boot-key Normal with its Kernel. V850 corrections need sparse-checksum Normal and Kernel files and the exact paired Kernel."
+        },
+        {
+          "platforms": [
+            "SCSI"
+          ],
+          "text": "No SCSI phase program is recognized, so phase stays Unresolved and no correction is planned."
+        }
+      ],
+      "role": "Hardware"
+    },
+    {
+      "correctability": "Correctable",
+      "correction": "H8 startup comparison operands remain unchanged. Unless the installed firmware's own fixed comparison already proves the drive holds the target's word, the drive's startup word is set to the target's own value in the startup settings transaction, before the first transfer and with the drive in normal mode; the live word is read only to snapshot it, and the original word is restored if the update fails before firmware is written. A conditional target gate is set to its primary word; its predicate is never rewritten. Separately bound non-comparison preservation and other platforms retain their independent native prerequisites. Only an unresolved or conflicting assessment, or a missing paired Kernel, leaves a pair unresolved; every other refusal is final and its reason is stated below.",
+      "description": "Compares a bound startup gate or a separately proved preservation contract: unchanged H8 word 0x009F comparisons, ATA word 0x00D9, V850 Kernel identity, or SCSI checksum/header. Fixed and conditional predicates differ. No recognised comparison does not mean no requirement; reader, caller, cache, startup-path and automatic OEM writer-lifecycle evidence remain separate. Only the bounded H8 and M32C startup-gate-absent proofs establish that a target has no fixed 0x009F or native 0x00D9 gate.",
+      "id": "startup-prerequisite",
+      "name": "Startup",
+      "policies": [
+        {
+          "platforms": [
+            "SAT 1xxx",
+            "SAT 8xxx/9xxx"
+          ],
+          "text": "A bound native H8 comparison retains its exact operand and requires a read-only live word. Equal known source and target comparisons retain this prerequisite. Differing accepted values against a fixed target gate keep B's comparison unchanged and set the stored word to B's own value before the first transfer, in the startup settings transaction with the drive in normal mode; the original word is restored if the update fails before firmware is written. Changing B's comparison is never admitted, because B's own writer keeps B's value. A conditional target gate with a differing value refuses. A known installed comparison bound to a different reader layout refuses as incompatible, because the live word cannot be verified read-only through B's differing reader layout. An unresolved installed comparison can admit an unchanged bound target only with equal Normal-owned reader layouts and a read-only target-word prerequisite. Missing evidence never selects FFFF. Bound native loader-flag inventories establish scoped target-local predicate preservation through the shared verifier; bank selection and the automatic OEM parameter-writer lifecycle are not inferred. Host command, image checksum, generation marker, persistent-bank predicates and independent hardware checks retain their owners. Unknown startup code is preserved only when both Normal and Kernel are unchanged. Recognized native integrity failures and other unresolved transitions refuse. A missing Kernel-resident getter remains unresolved and cannot use the read-only fallback."
+        },
+        {
+          "platforms": [
+            "SAT 1xxx",
+            "SAT 8xxx/9xxx"
+          ],
+          "text": "Startup gate absent (Not applicable, proof 1): the exact Kernel must be held; every Kernel 0x009F load must be the audited buffer byte store; the Normal getter must be bound with no recognized 0x009F comparison; and either the audited startup function is bound by its unique handler-install anchor with a gate slot that holds no 0x009F read, or only one getter read whose R0 result the next callee overwrites, or, for SAT1 only, stored Normal neither calls nor wraps loader-flag service 0x400A1A and passes 0x009F to no getter call. A gate-absent target never checks the word, so it needs no live-word prerequisite and no edit, whatever the installed side; independent preservation certificates still bind. A gate-absent installed side with a gated target takes exactly the unresolved-installed fallback; where that fallback does not apply (no Normal-owned installed reader, or reader layouts differ) it refuses as incompatible: B checks a word that A's firmware never maintains, the word cannot be verified through a differing reader layout, and a startup word is written only for a bound installed comparison. Two gate-absent images match. A missing Kernel or any other shape stays unresolved."
+        },
+        {
+          "platforms": [
+            "SAT 1xxx",
+            "SAT 8xxx/9xxx"
+          ],
+          "text": "Where a native conditional gate is bound, 0xFE23 is accepted unconditionally and 0xFE09 only when the complete bound predicate holds."
+        },
+        {
+          "platforms": [
+            "ATA"
+          ],
+          "text": "An equal 0x00D9 predicate needs no change. A different known predicate, including a V850 Kernel-identity installed side with an M32C 0x00D9 target, refuses as unsupported: no approved write recipe sets the word, and writing it would be a retained-data write. V850: the paired Kernel must carry the expected Kernel identity; a supplied Kernel without it refuses as incompatible, and a paired Kernel that is not held stays unresolved."
+        },
+        {
+          "platforms": [
+            "ATA"
+          ],
+          "text": "M32C startup gate absent (Not applicable, proof 1): the exact 16 KiB Kernel must be held with reset vector 0xFFC000 and one acceptance gate (reset-cleared RAM flag 0x3000, word sum of 0x1000..0x2000 and 0xF80010..0xFFC000, 16-byte header) whose transfer is the Normal entry; the entry prefix may hold only memory initialization before its JSR.A to main; main must reach its OS task-install anchor through data writes, register saves, flag operations and direct calls only, whose one branch is a JEQ over exactly one following JSR.A, with a direct JSR.A in the gate slot; and neither Normal nor Kernel may hold an immediate 0x00D9 index load or a native word-ID getter. Callees are not executed. A gate-absent target needs no word and no edit, whatever the installed side. A gate-absent installed side with a 0x00D9 target refuses as incompatible: B checks a word that A's firmware never maintains, ATA has no read-only live-word prerequisite to verify it, and writing it would be a retained-data write. Two gate-absent images match. A missing Kernel or any other shape stays unresolved."
+        },
+        {
+          "platforms": [
+            "SCSI"
+          ],
+          "text": "The resident checksum and the matching 16-byte image-pair header must hold; a bound gate that the target pair does not satisfy refuses as incompatible, because the resident code would reject the image."
+        }
+      ],
+      "role": "Operational"
+    }
+  ],
+  "identity": {
+    "partition": "Families never cross a platform. The identity starts with the platform partition: SAT 1xxx, SAT 8xxx/9xxx (one H8 SAT platform), ATA or SCSI. SAT 8xxx and SAT 9xxx are one platform because their Kernels receive, hand off, finalize, checksum and marker-gate updates with the same native code and their persistent banks use the same versioned contract. Recorder-branded REC 8xxx selects the same H8 native discovery; its raw tag is retained and every hardware contract must still be established and match. A tag outside these domains produces no identity. Under the strict update policy the correction planner also refuses any transition between different platforms before owner corrections are considered.",
+    "rules": [
+      "Every registered filter runs on every image. Hardware filters form the identity; operational requirements are evaluated and planned per update but never enter it.",
+      "As-is identity: every hardware value before any correction. Matching (candidate) family: each owner's projection with exactly what it may correct removed, so it is built only from facts no owner corrects.",
+      "A required hardware value that is Unresolved or Conflicting produces no family ID. Unresolved values never compare equal; a positive not-applicable proof compares by its proof tag.",
+      "Family equality never authorizes a write. Every remaining difference must pass its owner's correction proof, or the pair refuses at that step."
+    ]
+  },
+  "images": [
+    {
+      "as_is": null,
+      "candidate": null,
+      "component": "0101010101010101010101010101010101010101010101010101010101010101",
+      "filters": [
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No capacity discriminator selects the persistent-bank addresses",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "No capacity-dependent bank selection: the bank address cases are fixed or collapsed, or no versioned capacity contract is present",
+              "proof": 51712
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Not applicable · native proof 51712",
+          "role": "Operational",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "Native startup input predicates unresolved: ReaderNotRecognized",
+          "finding": {
+            "Unresolved": "Native startup input predicates unresolved: ReaderNotRecognized"
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "Unresolved: Native startup input predicates unresolved: ReaderNotRecognized",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "FE94 native writes: Unresolved(ReaderNotRecognized); positively bound early host parent: Unresolved(ReaderNotRecognized). The older parent retains every physical-register operand and RAM/call identity relationship; matching parent identity does not establish helper semantics.",
+          "finding": {
+            "Unresolved": "FE94 native writes: Unresolved(ReaderNotRecognized); positively bound early host parent: Unresolved(ReaderNotRecognized). The older parent retains every physical-register operand and RAM/call identity relationship; matching parent identity does not establish helper semantics."
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "Unresolved: FE94 native writes: Unresolved(ReaderNotRecognized); positively bound early host parent: Unresolved(ReaderNotRecognized). The older parent retains every physical-register operand and RAM/call identity relationship; matching parent identity does not establish helper semantics.",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Audited H8 projection: Unresolved(ReaderNotRecognized); every supporting observation: []. Priority is controller, then physical input, then installed route. Additional recognizer misses are not proven absence and are not hashed as negative facts.",
+          "finding": {
+            "Unresolved": "Audited H8 projection: Unresolved(ReaderNotRecognized); every supporting observation: []. Priority is controller, then physical input, then installed route. Additional recognizer misses are not proven absence and are not hashed as negative facts."
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "Unresolved: Audited H8 projection: Unresolved(ReaderNotRecognized); every supporting observation: []. Priority is controller, then physical input, then installed route. Additional recognizer misses are not proven absence and are not hashed as negative facts.",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "non-SAT1 platform; loading inputs owned elsewhere",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "Loading inputs on non-SAT1 platforms are owned by the initialization and loading filters",
+              "proof": 6769
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Not applicable · native proof 6769",
+          "role": "Hardware",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "finding": {
+            "Unresolved": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred"
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Unresolved: native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Native H8 accepted startup word remains unresolved: stored Normal code has no recognized word 0x009F comparison with a loader-flag mismatch arm (getter unresolved: ReaderNotRecognized; immediate 0x009F getter reads [] with no recognized comparison; Kernel loader-flag 0x400A1A wrappers []). A read without a comparison, or no read, is not proof of absence: a joined startup-path proof through Normal and Kernel is required. The paired Kernel is not held, so absence in the Kernel startup path cannot be established. A scoped missing fixed comparison is not a native FFFF requirement; neutral startup selection has separate provenance",
+          "finding": {
+            "Unresolved": "Native H8 accepted startup word remains unresolved: stored Normal code has no recognized word 0x009F comparison with a loader-flag mismatch arm (getter unresolved: ReaderNotRecognized; immediate 0x009F getter reads [] with no recognized comparison; Kernel loader-flag 0x400A1A wrappers []). A read without a comparison, or no read, is not proof of absence: a joined startup-path proof through Normal and Kernel is required. The paired Kernel is not held, so absence in the Kernel startup path cannot be established. A scoped missing fixed comparison is not a native FFFF requirement; neutral startup selection has separate provenance"
+          },
+          "id": "startup-prerequisite",
+          "inspection": {
+            "details": [
+              "Reader: Reader not recognized",
+              "Requirement: No fixed comparison",
+              "Native boundary: Unsupported { stage: Reader }",
+              "Remaining obligation: Native(Reader(ReaderNotRecognized))",
+              "Remaining obligation: Native(StartupPath)",
+              "Remaining obligation: KernelExecution",
+              "Remaining obligation: HostReady"
+            ],
+            "kernel_sha256": null,
+            "label": "Reader not recognized",
+            "normal_sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2",
+            "reader": "Reader not recognized",
+            "requirement": "No fixed comparison",
+            "state": "Reader not recognized"
+          },
+          "label": "Unresolved: Native H8 accepted startup word remains unresolved: stored Normal code has no recognized word 0x009F comparison with a loader-flag mismatch arm (getter unresolved: ReaderNotRecognized; immediate 0x009F getter reads [] with no recognized comparison; Kernel loader-flag 0x400A1A wrappers []). A read without a comparison, or no read, is not proof of absence: a joined startup-path proof through Normal and Kernel is required. The paired Kernel is not held, so absence in the Kernel startup path cannot be established. A scoped missing fixed comparison is not a native FFFF requirement; neutral startup selection has separate provenance",
+          "role": "Operational",
+          "state": "Unresolved",
+          "summary": "Not established"
+        }
+      ],
+      "hardware": "SAT 8600",
+      "platform": "SAT 8xxx/9xxx",
+      "unresolved": [
+        "persistent-storage-geometry",
+        "startup-inputs-initialization",
+        "host-interface-setup",
+        "loading-input-interrupt-setup",
+        "persistent-parameter-layout",
+        "phase"
+      ]
+    },
+    {
+      "as_is": null,
+      "candidate": null,
+      "component": "0202020202020202020202020202020202020202020202020202020202020202",
+      "filters": [
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No capacity discriminator selects the persistent-bank addresses",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "No capacity-dependent bank selection: the bank address cases are fixed or collapsed, or no versioned capacity contract is present",
+              "proof": 51712
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Not applicable · native proof 51712",
+          "role": "Operational",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "Native startup initialization unresolved: ReaderNotRecognized",
+          "finding": {
+            "Unresolved": "Native startup initialization unresolved: ReaderNotRecognized"
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "Unresolved: Native startup initialization unresolved: ReaderNotRecognized",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "FE94 native writes: Unresolved(ReaderNotRecognized); positively bound early host parent: Unresolved(ReaderNotRecognized). The older parent retains every physical-register operand and RAM/call identity relationship; matching parent identity does not establish helper semantics.",
+          "finding": {
+            "Unresolved": "FE94 native writes: Unresolved(ReaderNotRecognized); positively bound early host parent: Unresolved(ReaderNotRecognized). The older parent retains every physical-register operand and RAM/call identity relationship; matching parent identity does not establish helper semantics."
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "Unresolved: FE94 native writes: Unresolved(ReaderNotRecognized); positively bound early host parent: Unresolved(ReaderNotRecognized). The older parent retains every physical-register operand and RAM/call identity relationship; matching parent identity does not establish helper semantics.",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Audited H8 projection: Unresolved(ReaderNotRecognized); every supporting observation: []. Priority is controller, then physical input, then installed route. Additional recognizer misses are not proven absence and are not hashed as negative facts.",
+          "finding": {
+            "Unresolved": "Audited H8 projection: Unresolved(ReaderNotRecognized); every supporting observation: []. Priority is controller, then physical input, then installed route. Additional recognizer misses are not proven absence and are not hashed as negative facts."
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "Unresolved: Audited H8 projection: Unresolved(ReaderNotRecognized); every supporting observation: []. Priority is controller, then physical input, then installed route. Additional recognizer misses are not proven absence and are not hashed as negative facts.",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "0 native SAT1 loading-port input bit-read(s) on FF4140xx-FF4142xx, as the sorted (address, operation, bit) set",
+          "finding": {
+            "Known": {
+              "Sequence": []
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Sequence([])",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Sequence([])"
+        },
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "finding": {
+            "Unresolved": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred"
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Unresolved: native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Native H8 accepted startup word remains unresolved: stored Normal code has no recognized word 0x009F comparison with a loader-flag mismatch arm (getter unresolved: ReaderNotRecognized; immediate 0x009F getter reads [] with no recognized comparison; Kernel loader-flag 0x400A1A wrappers []). A read without a comparison, or no read, is not proof of absence: a joined startup-path proof through Normal and Kernel is required. The paired Kernel is not held, so absence in the Kernel startup path cannot be established. A scoped missing fixed comparison is not a native FFFF requirement; neutral startup selection has separate provenance",
+          "finding": {
+            "Unresolved": "Native H8 accepted startup word remains unresolved: stored Normal code has no recognized word 0x009F comparison with a loader-flag mismatch arm (getter unresolved: ReaderNotRecognized; immediate 0x009F getter reads [] with no recognized comparison; Kernel loader-flag 0x400A1A wrappers []). A read without a comparison, or no read, is not proof of absence: a joined startup-path proof through Normal and Kernel is required. The paired Kernel is not held, so absence in the Kernel startup path cannot be established. A scoped missing fixed comparison is not a native FFFF requirement; neutral startup selection has separate provenance"
+          },
+          "id": "startup-prerequisite",
+          "inspection": {
+            "details": [
+              "Reader: Reader not recognized",
+              "Requirement: No fixed comparison",
+              "Native boundary: Unsupported { stage: Reader }",
+              "Remaining obligation: Native(Reader(ReaderNotRecognized))",
+              "Remaining obligation: Native(StartupPath)",
+              "Remaining obligation: KernelExecution",
+              "Remaining obligation: HostReady"
+            ],
+            "kernel_sha256": null,
+            "label": "Reader not recognized",
+            "normal_sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2",
+            "reader": "Reader not recognized",
+            "requirement": "No fixed comparison",
+            "state": "Reader not recognized"
+          },
+          "label": "Unresolved: Native H8 accepted startup word remains unresolved: stored Normal code has no recognized word 0x009F comparison with a loader-flag mismatch arm (getter unresolved: ReaderNotRecognized; immediate 0x009F getter reads [] with no recognized comparison; Kernel loader-flag 0x400A1A wrappers []). A read without a comparison, or no read, is not proof of absence: a joined startup-path proof through Normal and Kernel is required. The paired Kernel is not held, so absence in the Kernel startup path cannot be established. A scoped missing fixed comparison is not a native FFFF requirement; neutral startup selection has separate provenance",
+          "role": "Operational",
+          "state": "Unresolved",
+          "summary": "Not established"
+        }
+      ],
+      "hardware": "SAT 1050",
+      "platform": "SAT 1xxx",
+      "unresolved": [
+        "persistent-storage-geometry",
+        "startup-inputs-initialization",
+        "host-interface-setup",
+        "loading-input-interrupt-setup",
+        "persistent-parameter-layout",
+        "phase"
+      ]
+    },
+    {
+      "as_is": null,
+      "candidate": null,
+      "component": "0303030303030303030303030303030303030303030303030303030303030303",
+      "filters": [
+        {
+          "evidence": "No complete native storage geometry was established",
+          "finding": {
+            "Unresolved": "No complete native storage geometry was established"
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Unresolved: No complete native storage geometry was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No capacity discriminator selects the persistent-bank addresses",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "No capacity-dependent bank selection: the bank address cases are fixed or collapsed, or no versioned capacity contract is present",
+              "proof": 51712
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Not applicable · native proof 51712",
+          "role": "Operational",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "No complete supported native initialization block is bound. An architecture tag, an external initializer address or an unexamined V850 initialization program is not a known initialization value",
+          "finding": {
+            "Unresolved": "No complete supported native initialization block is bound. An architecture tag, an external initializer address or an unexamined V850 initialization program is not a known initialization value"
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native initialization block is bound. An architecture tag, an external initializer address or an unexamined V850 initialization program is not a known initialization value",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Native reset-signature coordinates, including both 01 reset writes: M32C Unresolved(ReaderNotRecognized); V850 Unresolved(TruncatedEvidence). V850 absolute coordinates require its exact Kernel reset EP binding. M7900 ingress/setup needs its own positive native owner.",
+          "finding": {
+            "Unresolved": "Native reset-signature coordinates, including both 01 reset writes: M32C Unresolved(ReaderNotRecognized); V850 Unresolved(TruncatedEvidence). V850 absolute coordinates require its exact Kernel reset EP binding. M7900 ingress/setup needs its own positive native owner."
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "Unresolved: Native reset-signature coordinates, including both 01 reset writes: M32C Unresolved(ReaderNotRecognized); V850 Unresolved(TruncatedEvidence). V850 absolute coordinates require its exact Kernel reset EP binding. M7900 ingress/setup needs its own positive native owner.",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Architecture-native loading/key programs: Unresolved(ReaderNotRecognized); Unresolved(ReaderNotRecognized). This mixed-column input contract is not a claim of no independent IRQ. Legacy M7900 ATA/SCSI facts require their own bound native owner.",
+          "finding": {
+            "Unresolved": "Architecture-native loading/key programs: Unresolved(ReaderNotRecognized); Unresolved(ReaderNotRecognized). This mixed-column input contract is not a claim of no independent IRQ. Legacy M7900 ATA/SCSI facts require their own bound native owner."
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "Unresolved: Architecture-native loading/key programs: Unresolved(ReaderNotRecognized); Unresolved(ReaderNotRecognized). This mixed-column input contract is not a claim of no independent IRQ. Legacy M7900 ATA/SCSI facts require their own bound native owner.",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "non-SAT1 platform; loading inputs owned elsewhere",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "Loading inputs on non-SAT1 platforms are owned by the initialization and loading filters",
+              "proof": 6769
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Not applicable · native proof 6769",
+          "role": "Hardware",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "finding": {
+            "Unresolved": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred"
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Unresolved: native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Architecture-specific startup prerequisite is unresolved. Bounded no-check entry prefixes, unrooted D9 comparisons, descriptor-dependent 009F APIs and unavailable resident startup code do not supply a numeric requirement. The paired Kernel is not held, so a Kernel-dependent startup comparison or its absence cannot be established.",
+          "finding": {
+            "Unresolved": "Architecture-specific startup prerequisite is unresolved. Bounded no-check entry prefixes, unrooted D9 comparisons, descriptor-dependent 009F APIs and unavailable resident startup code do not supply a numeric requirement. The paired Kernel is not held, so a Kernel-dependent startup comparison or its absence cannot be established."
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Unresolved: Architecture-specific startup prerequisite is unresolved. Bounded no-check entry prefixes, unrooted D9 comparisons, descriptor-dependent 009F APIs and unavailable resident startup code do not supply a numeric requirement. The paired Kernel is not held, so a Kernel-dependent startup comparison or its absence cannot be established.",
+          "role": "Operational",
+          "state": "Unresolved",
+          "summary": "Not established"
+        }
+      ],
+      "hardware": "ATA 0004",
+      "platform": "ATA",
+      "unresolved": [
+        "persistent-storage-geometry",
+        "startup-inputs-initialization",
+        "host-interface-setup",
+        "loading-input-interrupt-setup",
+        "persistent-parameter-layout",
+        "phase"
+      ]
+    },
+    {
+      "as_is": null,
+      "candidate": null,
+      "component": "0404040404040404040404040404040404040404040404040404040404040404",
+      "filters": [
+        {
+          "evidence": "No complete native storage geometry was established",
+          "finding": {
+            "Unresolved": "No complete native storage geometry was established"
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Unresolved: No complete native storage geometry was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No capacity discriminator selects the persistent-bank addresses",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "No capacity-dependent bank selection: the bank address cases are fixed or collapsed, or no versioned capacity contract is present",
+              "proof": 51712
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Not applicable · native proof 51712",
+          "role": "Operational",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "No complete supported native initialization block is bound. An architecture tag, an external initializer address or an unexamined V850 initialization program is not a known initialization value",
+          "finding": {
+            "Unresolved": "No complete supported native initialization block is bound. An architecture tag, an external initializer address or an unexamined V850 initialization program is not a known initialization value"
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native initialization block is bound. An architecture tag, an external initializer address or an unexamined V850 initialization program is not a known initialization value",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No supported architecture-native host contract established; SCSI/M7900 ingress facts are not an H8 FE94 value or a complete reset-time host contract",
+          "finding": {
+            "Unresolved": "No supported architecture-native host contract established; SCSI/M7900 ingress facts are not an H8 FE94 value or a complete reset-time host contract"
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "Unresolved: No supported architecture-native host contract established; SCSI/M7900 ingress facts are not an H8 FE94 value or a complete reset-time host contract",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No supported architecture-native loading/interrupt contract established; H8 no-match does not prove no input or IRQ, and legacy ATA/SCSI facts are not replaced by a default",
+          "finding": {
+            "Unresolved": "No supported architecture-native loading/interrupt contract established; H8 no-match does not prove no input or IRQ, and legacy ATA/SCSI facts are not replaced by a default"
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "Unresolved: No supported architecture-native loading/interrupt contract established; H8 no-match does not prove no input or IRQ, and legacy ATA/SCSI facts are not replaced by a default",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "non-SAT1 platform; loading inputs owned elsewhere",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "Loading inputs on non-SAT1 platforms are owned by the initialization and loading filters",
+              "proof": 6769
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Not applicable · native proof 6769",
+          "role": "Hardware",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "finding": {
+            "Unresolved": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred"
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Unresolved: native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "Exact paired resident startup checksum/header acceptance is unresolved: ResidentCodeRequired(32784); a different revision's Kernel is not a substitute",
+          "finding": {
+            "Unresolved": "Exact paired resident startup checksum/header acceptance is unresolved: ResidentCodeRequired(32784); a different revision's Kernel is not a substitute"
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Unresolved: Exact paired resident startup checksum/header acceptance is unresolved: ResidentCodeRequired(32784); a different revision's Kernel is not a substitute",
+          "role": "Operational",
+          "state": "Unresolved",
+          "summary": "Not established"
+        }
+      ],
+      "hardware": "SCSI0001",
+      "platform": "SCSI",
+      "unresolved": [
+        "persistent-storage-geometry",
+        "startup-inputs-initialization",
+        "host-interface-setup",
+        "loading-input-interrupt-setup",
+        "persistent-parameter-layout",
+        "phase"
+      ]
+    },
+    {
+      "as_is": null,
+      "candidate": null,
+      "component": "0505050505050505050505050505050505050505050505050505050505050505",
+      "filters": [
+        {
+          "evidence": "No complete native storage geometry was established",
+          "finding": {
+            "Unresolved": "No complete native storage geometry was established"
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Unresolved: No complete native storage geometry was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No capacity discriminator selects the persistent-bank addresses",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "No capacity-dependent bank selection: the bank address cases are fixed or collapsed, or no versioned capacity contract is present",
+              "proof": 51712
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Not applicable · native proof 51712",
+          "role": "Operational",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "Native initialization architecture and complete program are unresolved",
+          "finding": {
+            "Unresolved": "Native initialization architecture and complete program are unresolved"
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "Unresolved: Native initialization architecture and complete program are unresolved",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No supported architecture-native host contract established; SCSI/M7900 ingress facts are not an H8 FE94 value or a complete reset-time host contract",
+          "finding": {
+            "Unresolved": "No supported architecture-native host contract established; SCSI/M7900 ingress facts are not an H8 FE94 value or a complete reset-time host contract"
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "Unresolved: No supported architecture-native host contract established; SCSI/M7900 ingress facts are not an H8 FE94 value or a complete reset-time host contract",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No supported architecture-native loading/interrupt contract established; H8 no-match does not prove no input or IRQ, and legacy ATA/SCSI facts are not replaced by a default",
+          "finding": {
+            "Unresolved": "No supported architecture-native loading/interrupt contract established; H8 no-match does not prove no input or IRQ, and legacy ATA/SCSI facts are not replaced by a default"
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "Unresolved: No supported architecture-native loading/interrupt contract established; H8 no-match does not prove no input or IRQ, and legacy ATA/SCSI facts are not replaced by a default",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "non-SAT1 platform; loading inputs owned elsewhere",
+          "finding": {
+            "NotApplicable": {
+              "evidence": "Loading inputs on non-SAT1 platforms are owned by the initialization and loading filters",
+              "proof": 6769
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Not applicable · native proof 6769",
+          "role": "Hardware",
+          "state": "NotApplicable",
+          "summary": "Not applicable"
+        },
+        {
+          "evidence": "No complete supported native persistent reader was established",
+          "finding": {
+            "Unresolved": "No complete supported native persistent reader was established"
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Unresolved: No complete supported native persistent reader was established",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "finding": {
+            "Unresolved": "native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred"
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Unresolved: native phase assignment/interface unresolved: ReaderNotRecognized; no default or legacy exclusion is inferred",
+          "role": "Hardware",
+          "state": "Unresolved",
+          "summary": "Not established"
+        },
+        {
+          "evidence": "No complete native startup prerequisite is bound for this context",
+          "finding": {
+            "Unresolved": "No complete native startup prerequisite is bound for this context"
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Unresolved: No complete native startup prerequisite is bound for this context",
+          "role": "Operational",
+          "state": "Unresolved",
+          "summary": "Not established"
+        }
+      ],
+      "hardware": "XYZ 0001",
+      "platform": "XYZ 0001",
+      "unresolved": [
+        "persistent-storage-geometry",
+        "startup-inputs-initialization",
+        "host-interface-setup",
+        "loading-input-interrupt-setup",
+        "persistent-parameter-layout",
+        "phase"
+      ]
+    },
+    {
+      "as_is": "00000000000000a0",
+      "candidate": "00000000000000c0",
+      "component": "0606060606060606060606060606060606060606060606060606060606060606",
+      "filters": [
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U32": 4275847969
+                  },
+                  {
+                    "U32": 65536
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Marker 0xFEDC4321; bank spacing 0x10000 bytes",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Marker 0xFEDC4321; bank spacing 0x10000 bytes"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 58475
+                  },
+                  {
+                    "U8": 17
+                  },
+                  {
+                    "U8": 1
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "0xE46B & 0x11 = 0x01",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xE46B & 0x11 = 0x01"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 65172
+                  },
+                  {
+                    "U8": 128
+                  },
+                  {
+                    "U8": 128
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "0xFE94 & 0x80 = 0x80",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFE94 & 0x80 = 0x80"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Variant": [
+                      0,
+                      [
+                        {
+                          "U16": 65477
+                        },
+                        {
+                          "U8": 223
+                        },
+                        {
+                          "U8": 0
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "0xFFC5 = (old & 0xDF) | 0x00",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFFC5 = (old & 0xDF) | 0x00"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Sequence": [
+                      {
+                        "Sequence": [
+                          {
+                            "U32": 39300
+                          },
+                          {
+                            "U8": 1
+                          },
+                          {
+                            "Variant": [
+                              0,
+                              []
+                            ]
+                          },
+                          {
+                            "U32": 320
+                          },
+                          {
+                            "U16": 20
+                          },
+                          {
+                            "U16": 40
+                          },
+                          {
+                            "U8": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Sequence": []
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Selected bank + 0x9984 · 20 × 320 B · header 40 B",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Selected bank + 0x9984 · 20 × 320 B · header 40 B"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Variant": [
+                      1,
+                      [
+                        {
+                          "U16": 63760
+                        },
+                        {
+                          "U16": 63761
+                        },
+                        {
+                          "U16": 63762
+                        },
+                        {
+                          "U16": 63763
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Direct (0) · H8 split-word outputs/control 0xF910 / 0xF911 / 0xF912 / 0xF913",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Direct"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Required word 0x009F = 0xFFFF",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Required word 0x009F = 0xFFFF"
+        }
+      ],
+      "hardware": "SAT 8800",
+      "platform": "SAT 8xxx/9xxx",
+      "unresolved": []
+    },
+    {
+      "as_is": "00000000000000a1",
+      "candidate": "00000000000000c0",
+      "component": "0707070707070707070707070707070707070707070707070707070707070707",
+      "filters": [
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U32": 4275847969
+                  },
+                  {
+                    "U32": 65536
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Marker 0xFEDC4321; bank spacing 0x10000 bytes",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Marker 0xFEDC4321; bank spacing 0x10000 bytes"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 58475
+                  },
+                  {
+                    "U8": 17
+                  },
+                  {
+                    "U8": 1
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "0xE46B & 0x11 = 0x01",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xE46B & 0x11 = 0x01"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 65172
+                  },
+                  {
+                    "U8": 128
+                  },
+                  {
+                    "U8": 128
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "0xFE94 & 0x80 = 0x80",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFE94 & 0x80 = 0x80"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Variant": [
+                      0,
+                      [
+                        {
+                          "U16": 65477
+                        },
+                        {
+                          "U8": 223
+                        },
+                        {
+                          "U8": 0
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "0xFFC5 = (old & 0xDF) | 0x00",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFFC5 = (old & 0xDF) | 0x00"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Sequence": [
+                      {
+                        "Sequence": [
+                          {
+                            "U32": 39300
+                          },
+                          {
+                            "U8": 1
+                          },
+                          {
+                            "Variant": [
+                              0,
+                              []
+                            ]
+                          },
+                          {
+                            "U32": 320
+                          },
+                          {
+                            "U16": 20
+                          },
+                          {
+                            "U16": 40
+                          },
+                          {
+                            "U8": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Sequence": []
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Selected bank + 0x9984 · 20 × 320 B · header 40 B",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Selected bank + 0x9984 · 20 × 320 B · header 40 B"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Variant": [
+                      1,
+                      [
+                        {
+                          "U16": 63760
+                        },
+                        {
+                          "U16": 63761
+                        },
+                        {
+                          "U16": 63762
+                        },
+                        {
+                          "U16": 63763
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "U8": 1
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Swapped (1) · H8 split-word outputs/control 0xF910 / 0xF911 / 0xF912 / 0xF913",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Swapped"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Required word 0x009F = 0xFFFF",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Required word 0x009F = 0xFFFF"
+        }
+      ],
+      "hardware": "SAT 8301",
+      "platform": "SAT 8xxx/9xxx",
+      "unresolved": []
+    },
+    {
+      "as_is": "00000000000000a0",
+      "candidate": "00000000000000c0",
+      "component": "0808080808080808080808080808080808080808080808080808080808080808",
+      "filters": [
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U32": 4275847969
+                  },
+                  {
+                    "U32": 65536
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Marker 0xFEDC4321; bank spacing 0x10000 bytes",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Marker 0xFEDC4321; bank spacing 0x10000 bytes"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "capacity-discriminator",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 58475
+                  },
+                  {
+                    "U8": 17
+                  },
+                  {
+                    "U8": 1
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "0xE46B & 0x11 = 0x01",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xE46B & 0x11 = 0x01"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 65172
+                  },
+                  {
+                    "U8": 128
+                  },
+                  {
+                    "U8": 128
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "0xFE94 & 0x80 = 0x80",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFE94 & 0x80 = 0x80"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Variant": [
+                      0,
+                      [
+                        {
+                          "U16": 65477
+                        },
+                        {
+                          "U8": 223
+                        },
+                        {
+                          "U8": 0
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "0xFFC5 = (old & 0xDF) | 0x00",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFFC5 = (old & 0xDF) | 0x00"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Sequence": [
+                      {
+                        "Sequence": [
+                          {
+                            "U32": 39300
+                          },
+                          {
+                            "U8": 1
+                          },
+                          {
+                            "Variant": [
+                              0,
+                              []
+                            ]
+                          },
+                          {
+                            "U32": 320
+                          },
+                          {
+                            "U16": 20
+                          },
+                          {
+                            "U16": 40
+                          },
+                          {
+                            "U8": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Sequence": []
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Selected bank + 0x9984 · 20 × 320 B · header 40 B",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Selected bank + 0x9984 · 20 × 320 B · header 40 B"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Variant": [
+                      1,
+                      [
+                        {
+                          "U16": 63760
+                        },
+                        {
+                          "U16": 63761
+                        },
+                        {
+                          "U16": 63762
+                        },
+                        {
+                          "U16": 63763
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Direct (0) · H8 split-word outputs/control 0xF910 / 0xF911 / 0xF912 / 0xF913",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Direct"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Required word 0x009F = 0xFFFF",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Required word 0x009F = 0xFFFF"
+        }
+      ],
+      "hardware": "SAT 8301",
+      "platform": "SAT 8xxx/9xxx",
+      "unresolved": []
+    },
+    {
+      "as_is": null,
+      "candidate": null,
+      "component": "0909090909090909090909090909090909090909090909090909090909090909",
+      "filters": [
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U32": 4275847969
+                  },
+                  {
+                    "U32": 65536
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-storage-geometry",
+          "inspection": null,
+          "label": "Marker 0xFEDC4321; bank spacing 0x10000 bytes",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Marker 0xFEDC4321; bank spacing 0x10000 bytes"
+        },
+        {
+          "evidence": "two native programs disagree",
+          "finding": {
+            "Conflicting": "two native programs disagree"
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "Conflicting: two native programs disagree",
+          "role": "Hardware",
+          "state": "Conflicting",
+          "summary": "Conflicting"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 58475
+                  },
+                  {
+                    "U8": 17
+                  },
+                  {
+                    "U8": 1
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-inputs-initialization",
+          "inspection": null,
+          "label": "0xE46B & 0x11 = 0x01",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xE46B & 0x11 = 0x01"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 65172
+                  },
+                  {
+                    "U8": 128
+                  },
+                  {
+                    "U8": 128
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "host-interface-setup",
+          "inspection": null,
+          "label": "0xFE94 & 0x80 = 0x80",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFE94 & 0x80 = 0x80"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Variant": [
+                      0,
+                      [
+                        {
+                          "U16": 65477
+                        },
+                        {
+                          "U8": 223
+                        },
+                        {
+                          "U8": 0
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "loading-input-interrupt-setup",
+          "inspection": null,
+          "label": "0xFFC5 = (old & 0xDF) | 0x00",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "0xFFC5 = (old & 0xDF) | 0x00"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "sat1-loading-input",
+          "inspection": null,
+          "label": "Known native contract · variant 1",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Known native contract · variant 1"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "Sequence": [
+                      {
+                        "Sequence": [
+                          {
+                            "U32": 39300
+                          },
+                          {
+                            "U8": 1
+                          },
+                          {
+                            "Variant": [
+                              0,
+                              []
+                            ]
+                          },
+                          {
+                            "U32": 320
+                          },
+                          {
+                            "U16": 20
+                          },
+                          {
+                            "U16": 40
+                          },
+                          {
+                            "U8": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Sequence": []
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "persistent-parameter-layout",
+          "inspection": null,
+          "label": "Selected bank + 0x9984 · 20 × 320 B · header 40 B",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Selected bank + 0x9984 · 20 × 320 B · header 40 B"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U8": 0
+                  },
+                  {
+                    "Variant": [
+                      1,
+                      [
+                        {
+                          "U16": 63760
+                        },
+                        {
+                          "U16": 63761
+                        },
+                        {
+                          "U16": 63762
+                        },
+                        {
+                          "U16": 63763
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "U8": 0
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "phase",
+          "inspection": null,
+          "label": "Direct (0) · H8 split-word outputs/control 0xF910 / 0xF911 / 0xF912 / 0xF913",
+          "role": "Hardware",
+          "state": "Known",
+          "summary": "Direct"
+        },
+        {
+          "evidence": "synthetic native evidence",
+          "finding": {
+            "Known": {
+              "Variant": [
+                1,
+                [
+                  {
+                    "U16": 159
+                  },
+                  {
+                    "U16": 65535
+                  }
+                ]
+              ]
+            }
+          },
+          "id": "startup-prerequisite",
+          "inspection": null,
+          "label": "Required word 0x009F = 0xFFFF",
+          "role": "Operational",
+          "state": "Known",
+          "summary": "Required word 0x009F = 0xFFFF"
+        }
+      ],
+      "hardware": "SAT 8600",
+      "platform": "SAT 8xxx/9xxx",
+      "unresolved": [
+        "startup-inputs-initialization"
+      ]
+    }
+  ],
+  "notes": "https://github.com/MattJackson/pioneer-optical/blob/dev/docs/hardware-matrix-notes.md",
+  "platforms": [
+    {
+      "id": "SAT 1xxx",
+      "images": 1
+    },
+    {
+      "id": "SAT 8xxx/9xxx",
+      "images": 5
+    },
+    {
+      "id": "SCSI",
+      "images": 1
+    },
+    {
+      "id": "ATA",
+      "images": 1
+    },
+    {
+      "id": "XYZ 0001",
+      "images": 1
+    }
+  ],
+  "records": [
+    {
+      "component": "0202020202020202020202020202020202020202020202020202020202020202",
+      "destination": "GENERAL",
+      "hardware": "SAT 1050",
+      "kernel": null,
+      "model": "BDR-211M",
+      "path": "packages/BDR-211M/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0808080808080808080808080808080808080808080808080808080808080808",
+      "destination": "GENERAL",
+      "hardware": "SAT 8301",
+      "kernel": null,
+      "model": "BDR-212U",
+      "path": "packages/BDR-212U/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0909090909090909090909090909090909090909090909090909090909090909",
+      "destination": "GENERAL",
+      "hardware": "SAT 8600",
+      "kernel": null,
+      "model": "BDR-213U",
+      "path": "packages/BDR-213U/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0707070707070707070707070707070707070707070707070707070707070707",
+      "destination": "GENERAL",
+      "hardware": "SAT 8301",
+      "kernel": null,
+      "model": "BDR-UD02D",
+      "path": "packages/BDR-UD02D/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0606060606060606060606060606060606060606060606060606060606060606",
+      "destination": "GENERAL",
+      "hardware": "SAT 8800",
+      "kernel": null,
+      "model": "BDR-UD03",
+      "path": "packages/BDR-UD03/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0606060606060606060606060606060606060606060606060606060606060606",
+      "destination": "GENERAL",
+      "hardware": "SAT 8800",
+      "kernel": null,
+      "model": "BDR-UD03",
+      "path": "packages/BDR-UD03/1.01.tar",
+      "revision": "1.01"
+    },
+    {
+      "component": "0101010101010101010101010101010101010101010101010101010101010101",
+      "destination": "GENERAL",
+      "hardware": "SAT 8600",
+      "kernel": null,
+      "model": "BDR-UD04",
+      "path": "packages/BDR-UD04/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+      "destination": "GENERAL",
+      "hardware": "ATA 0003",
+      "kernel": null,
+      "model": "BROKEN",
+      "path": "packages/BROKEN/1.31.tar",
+      "revision": "1.31"
+    },
+    {
+      "component": "0303030303030303030303030303030303030303030303030303030303030303",
+      "destination": "GENERAL",
+      "hardware": "ATA 0004",
+      "kernel": null,
+      "model": "DVR-105",
+      "path": "packages/DVR-105/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0404040404040404040404040404040404040404040404040404040404040404",
+      "destination": "GENERAL",
+      "hardware": "SCSI0001",
+      "kernel": null,
+      "model": "DVR-SCSI",
+      "path": "packages/DVR-SCSI/1.00.tar",
+      "revision": "1.00"
+    },
+    {
+      "component": "0505050505050505050505050505050505050505050505050505050505050505",
+      "destination": "GENERAL",
+      "hardware": "XYZ 0001",
+      "kernel": null,
+      "model": "OTHER",
+      "path": "packages/OTHER/1.00.tar",
+      "revision": "1.00"
+    }
+  ],
+  "revisions": {
+    "cases": 1,
+    "conflicts": [],
+    "incomplete": 0
+  },
+  "routes": {
+    "format": "freemkv-crossflash-routes",
+    "routes": [
+      {
+        "evidence": [],
+        "from": "BDR-UD04 1.00",
+        "status": "untested",
+        "steps": [
+          "</script><script>alert(1)</script>"
+        ],
+        "to": "BDR-UD03 1.01"
+      }
+    ],
+    "version": 1
+  },
+  "source": {
+    "crate": "pioneer-optical 0.0.0-test",
+    "hoard": "sha256:test",
+    "revision": "0000000",
+    "scheme": "pioneer.hardware.v7"
+  },
+  "summary": {
+    "as_is_families": 2,
+    "candidate_families": 1,
+    "failures": [
+      {
+        "component": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+        "error": "unsupported firmware envelope layout",
+        "path": "packages/BROKEN/1.31.tar"
+      }
+    ],
+    "images": 9,
+    "known": 3,
+    "packages": 11,
+    "phase_normalized": {
+      "00000000000000c0": [
+        "00000000000000a0",
+        "00000000000000a1"
+      ]
+    },
+    "unresolved": 6
+  },
+  "title": "Pioneer hardware matrix"
+}

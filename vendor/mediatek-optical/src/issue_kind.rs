@@ -1,0 +1,72 @@
+//! Stable code classification; additions must carry an explicit host category.
+
+pub(super) fn kind_for_code(code: &str) -> crate::operation::IssueKind {
+    use crate::operation::IssueKind;
+    match code {
+        "mediatek.chip.unknown_label"
+        | "mediatek.drive.oversize"
+        | "mediatek.enc.length"
+        | "mediatek.image.undetectable_chip"
+        | "mediatek.cmac.image_too_small"
+        | "mediatek.cmac.bad_range"
+        | "mediatek.cmac.circular_table"
+        | "mediatek.cmac.unknown_enabled"
+        | "mediatek.prepare.receiver_entry"
+        | "mediatek.prepare.receiver_contract"
+        | "mediatek.prepare.layout"
+        | "mediatek.prepare.size"
+        | "mediatek.prepare.integrity"
+        | "mediatek.prepare.drive_read"
+        | "mediatek.prepare.unknown_chip"
+        | "mediatek.envelope.image"
+        | "mediatek.envelope.ambiguous"
+        | "mediatek.oem.size"
+        | "mediatek.oem.chip"
+        | "mediatek.oem.factory"
+        | "mediatek.reference.analysis"
+        | "mediatek.layout.alignment"
+        | "mediatek.layout.range"
+        | "mediatek.layout.conflict"
+        | "mediatek.layout.multiple_decryptions"
+        | "mediatek.layout.no_program"
+        | "mediatek.layout.image_size"
+        | "mediatek.analysis.invalid_contract"
+        | "mediatek.analysis.truncated" => IssueKind::InvalidFirmware,
+        "mediatek.drive.transport"
+        | "mediatek.protocol.incomplete"
+        | "mediatek.drive.short"
+        | "mediatek.reference.session"
+        | "mediatek.receiver.read"
+        | "mediatek.receiver.invalid_identity"
+        | "mediatek.startup.read" => IssueKind::Connection,
+        "mediatek.prepare.unknown_drive_chip"
+        | "mediatek.prepare.unknown_installed_family"
+        | "mediatek.prepare.unknown_target_family"
+        | "mediatek.envelope.unknown_framing"
+        | "mediatek.oem.no_factory"
+        | "mediatek.oem.unknown_boot_page"
+        | "mediatek.receiver.unknown"
+        | "mediatek.receiver.conflict"
+        | "mediatek.receiver.unknown_entry"
+        | "mediatek.analysis.unknown_layout"
+        | "mediatek.analysis.ambiguous" => IssueKind::UnsupportedFirmware,
+        "mediatek.prepare.chip_mismatch" | "mediatek.prepare.family_mismatch" => {
+            IssueKind::HardwareMismatch
+        }
+        "mediatek.prepare.installed_mismatch"
+        | "mediatek.receiver.changed"
+        | "mediatek.reference.binding"
+        | "mediatek.recovery.changed" => IssueKind::ReceiverMismatch,
+        "mediatek.flash.entry"
+        | "mediatek.flash.transfer"
+        | "mediatek.flash.fault"
+        | "mediatek.flash.ready_timeout"
+        | "mediatek.startup.identity" => IssueKind::Update,
+        "mediatek.flash.mismatch" | "mediatek.startup.target_mismatch" => IssueKind::Verification,
+        _ => IssueKind::Unexpected,
+    }
+}
+
+#[cfg(test)]
+#[path = "issue_kind_tests.rs"]
+mod tests;
